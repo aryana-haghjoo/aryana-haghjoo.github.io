@@ -4,7 +4,7 @@
 name: CV link check
 on:
   push:
-    paths: ["files/CV_Aryana_Haghjoo.pdf", "index.html", "CV/kyvernitis-resume.*"]
+    paths: ["files/CV_Aryana_Haghjoo.pdf", "index.html", "CV/academia.tex", "CV/kyvernitis-resume.cls"]
   pull_request:
 
 jobs:
@@ -22,7 +22,7 @@ jobs:
       - name: PDF is not older than its source
         run: |
           pdf=$(git log -1 --format=%ct -- files/CV_Aryana_Haghjoo.pdf)
-          src=$(git log -1 --format=%ct -- CV/kyvernitis-resume.tex CV/kyvernitis-resume.cls)
+          src=$(git log -1 --format=%ct -- CV/academia.tex CV/kyvernitis-resume.cls)
           if [ "$src" -gt "$pdf" ]; then
             echo "::error::CV source was committed after the PDF. Run 'make -C CV' and commit files/CV_Aryana_Haghjoo.pdf."
             exit 1

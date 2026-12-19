@@ -1,7 +1,7 @@
 # Build the CV and publish it to the path the website links to.
 #   make        -> compile and copy to ../files/CV_Aryana_Haghjoo.pdf
 #   make clean  -> remove build artifacts
-SRC     := kyvernitis-resume
+SRC     := academia
 BUILD   := build
 OUT     := ../files/CV_Aryana_Haghjoo.pdf
 
